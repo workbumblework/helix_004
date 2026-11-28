@@ -1,0 +1,548 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f5">
+  <meta name="description" content="Клиника превентивной медицины. Направления, специалисты и запись на консультацию.">
+  <title>Роял Медик — клиника превентивной медицины</title>
+
+  <style>
+    :root {
+      --ink: #222827;
+      --muted: #707876;
+      --green: #426a5d;
+      --green-dark: #304f45;
+      --cream: #f8f8f5;
+      --line: #e8e9e5;
+      --white: #fff;
+      --radius: 18px;
+      --font: "Inter", "Segoe UI", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: var(--cream);
+      font-family: var(--font);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button, input { font: inherit; }
+    button { cursor: pointer; }
+    .container { width: min(1240px, calc(100% - 56px)); margin: 0 auto; }
+
+    .header {
+      position: sticky;
+      z-index: 20;
+      top: 0;
+      background: rgba(255,255,255,.95);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(232,233,229,.8);
+    }
+    .header-inner {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .brand { display: inline-flex; align-items: center; gap: 9px; flex: 0 0 auto; }
+    .brand svg { width: 42px; height: 42px; }
+    .brand-text { display: grid; gap: 1px; font-weight: 750; letter-spacing: -.03em; line-height: 1; }
+    .brand-text span:first-child { font-size: 16px; }
+    .brand-text span:last-child { font-size: 11px; letter-spacing: .04em; color: var(--muted); font-weight: 600; }
+    .nav { display: flex; align-items: center; gap: clamp(14px, 2.2vw, 30px); font-size: 12px; }
+    .nav a { color: #4d5552; transition: color .2s; }
+    .nav a:hover { color: var(--green); }
+    .header-actions { display: flex; align-items: center; gap: 10px; }
+    .phone { font-size: 12px; font-weight: 700; white-space: nowrap; }
+    .button {
+      min-height: 42px;
+      padding: 0 17px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 0;
+      border-radius: 999px;
+      color: white;
+      background: var(--ink);
+      font-size: 12px;
+      font-weight: 700;
+      transition: background .2s, transform .2s;
+    }
+    .button:hover { background: var(--green); transform: translateY(-1px); }
+    .button.light { color: var(--ink); background: white; }
+    .button.light:hover { color: white; background: var(--green); }
+    .menu-toggle {
+      display: none;
+      width: 40px;
+      height: 40px;
+      border: 1px solid var(--line);
+      border-radius: 50%;
+      background: white;
+      font-size: 18px;
+      color: var(--ink);
+    }
+
+    .hero {
+      min-height: min(700px, calc(100svh - 76px));
+      position: relative;
+      display: flex;
+      align-items: stretch;
+      overflow: hidden;
+      background: #706f67;
+      color: white;
+      isolation: isolate;
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      background:
+        linear-gradient(90deg, rgba(20,25,24,.65) 0%, rgba(20,25,24,.35) 42%, rgba(20,25,24,.04) 76%),
+        linear-gradient(0deg, rgba(20,25,24,.48), transparent 32%),
+        url("https://images.unsplash.com/photo-1551601651-2a8555f1a136?auto=format&fit=crop&w=2200&q=85") center 42% / cover;
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(110deg, rgba(33,39,36,.2), transparent 62%);
+      pointer-events: none;
+    }
+    .hero-inner {
+      width: min(1240px, calc(100% - 56px));
+      margin: 0 auto;
+      padding: clamp(48px, 8vw, 110px) 0 34px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .hero-copy { max-width: 610px; animation: intro .8s .1s both; }
+    .eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      margin-bottom: 17px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      font-weight: 750;
+    }
+    .eyebrow::before { content: ""; width: 21px; height: 1px; background: currentColor; }
+    h1 {
+      max-width: 620px;
+      margin: 0;
+      font-size: clamp(42px, 7.2vw, 88px);
+      line-height: .98;
+      letter-spacing: -.065em;
+      font-weight: 500;
+    }
+    .hero-copy p {
+      max-width: 420px;
+      margin: 22px 0 25px;
+      color: rgba(255,255,255,.86);
+      font-size: 15px;
+      line-height: 1.65;
+    }
+    .hero-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 11px; }
+    .hero-bottom {
+      display: flex;
+      justify-content: space-between;
+      align-items: end;
+      gap: 20px;
+      padding-top: 55px;
+      font-size: 12px;
+      color: rgba(255,255,255,.88);
+    }
+    .hero-bottom span { max-width: 340px; line-height: 1.5; }
+    .scroll-link { display: inline-flex; align-items: center; gap: 9px; white-space: nowrap; }
+    .scroll-link::after { content: "↓"; font-size: 17px; }
+
+    .section { padding: 92px 0; }
+    .section-heading {
+      display: flex;
+      align-items: end;
+      justify-content: space-between;
+      gap: 24px;
+      margin-bottom: 30px;
+    }
+    .kicker { color: var(--green); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; font-weight: 800; }
+    h2 { margin: 9px 0 0; font-size: clamp(30px, 4vw, 48px); line-height: 1.03; letter-spacing: -.055em; font-weight: 550; }
+    .section-heading p { max-width: 360px; margin: 0; color: var(--muted); font-size: 14px; line-height: 1.65; }
+
+    .directions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .direction {
+      min-height: 245px;
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: white;
+      transition: transform .25s, box-shadow .25s;
+    }
+    .direction:hover { transform: translateY(-4px); box-shadow: 0 18px 45px rgba(27,43,37,.08); }
+    .direction-top { display: flex; justify-content: space-between; align-items: center; }
+    .direction-icon {
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      color: var(--green-dark);
+      background: #edf3ef;
+      font-size: 21px;
+    }
+    .arrow { font-size: 21px; color: var(--muted); }
+    .direction h3 { margin: 26px 0 8px; font-size: 20px; letter-spacing: -.03em; }
+    .direction p { max-width: 320px; margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+
+    .about {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 430px;
+      overflow: hidden;
+      border-radius: 24px;
+      background: #e9ece7;
+    }
+    .about-image {
+      min-height: 340px;
+      background:
+        linear-gradient(0deg, rgba(20,25,24,.12), transparent 45%),
+        url("https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&w=1200&q=85") center / cover;
+    }
+    .about-copy { padding: clamp(28px, 5vw, 64px); align-self: center; }
+    .about-copy p { color: #606965; font-size: 14px; line-height: 1.75; }
+    .about-points { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; margin-top: 26px; }
+    .point { padding-top: 14px; border-top: 1px solid #d1d8d2; }
+    .point strong { display: block; font-size: 14px; }
+    .point span { display: block; margin-top: 5px; color: var(--muted); font-size: 12px; line-height: 1.45; }
+
+    .specialists { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .doctor { overflow: hidden; border-radius: var(--radius); background: white; border: 1px solid var(--line); }
+    .doctor-photo {
+      height: 280px;
+      background-color: #e8ece8;
+      background-position: center;
+      background-size: cover;
+    }
+    .doctor-info { padding: 18px; }
+    .doctor-info h3 { margin: 0 0 5px; font-size: 17px; }
+    .doctor-info p { margin: 0; color: var(--muted); font-size: 12px; }
+    .doctor-info a { display: inline-flex; margin-top: 15px; color: var(--green-dark); font-size: 12px; font-weight: 750; }
+
+    .cta {
+      padding: clamp(28px, 5vw, 56px);
+      border-radius: 24px;
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      gap: 28px;
+      color: white;
+      background: var(--green-dark);
+    }
+    .cta h2 { max-width: 550px; }
+    .cta p { max-width: 430px; color: rgba(255,255,255,.74); font-size: 14px; line-height: 1.6; }
+    .cta-form { display: flex; gap: 9px; }
+    .cta-form input {
+      min-width: 0;
+      flex: 1;
+      height: 46px;
+      padding: 0 15px;
+      border: 1px solid rgba(255,255,255,.25);
+      border-radius: 999px;
+      outline: none;
+      color: white;
+      background: rgba(255,255,255,.1);
+    }
+    .cta-form input::placeholder { color: rgba(255,255,255,.66); }
+    .cta-form input:focus { border-color: white; }
+
+    footer { padding: 30px 0; color: var(--muted); font-size: 12px; }
+    .footer-inner { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+    .footer-links { display: flex; gap: 20px; flex-wrap: wrap; }
+
+    .reveal { opacity: 0; transform: translateY(16px); transition: opacity .7s ease, transform .7s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+    .cross, .snake { transform-box: fill-box; transform-origin: center; }
+    .cross { animation: cross-in .75s cubic-bezier(.2,.8,.2,1) both; }
+    .snake { animation: snake-in 1s .22s cubic-bezier(.2,.8,.2,1) both; }
+
+    @keyframes cross-in {
+      from { opacity: 0; transform: scale(.4) rotate(-20deg); }
+      to { opacity: 1; transform: scale(1) rotate(0); }
+    }
+    @keyframes snake-in {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes intro {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 900px) {
+      .nav { gap: 13px; }
+      .nav a { font-size: 11px; }
+      .phone { display: none; }
+      .directions { grid-template-columns: repeat(2, 1fr); }
+      .doctor-photo { height: 230px; }
+    }
+    @media (max-width: 680px) {
+      .container, .hero-inner { width: calc(100% - 32px); }
+      .header-inner { min-height: 66px; gap: 12px; }
+      .brand svg { width: 38px; height: 38px; }
+      .brand-text span:first-child { font-size: 14px; }
+      .brand-text span:last-child { font-size: 10px; }
+      .nav {
+        display: none;
+        position: absolute;
+        top: 65px;
+        left: 0;
+        right: 0;
+        padding: 8px 20px 17px;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        background: white;
+        border-bottom: 1px solid var(--line);
+      }
+      .nav.open { display: flex; }
+      .nav a { padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+      .header-actions { margin-left: auto; }
+      .header-actions .button { min-height: 38px; padding: 0 12px; font-size: 11px; }
+      .menu-toggle { display: inline-grid; place-items: center; }
+      .hero { min-height: 690px; min-height: min(760px, calc(100svh - 66px)); }
+      .hero::before {
+        background:
+          linear-gradient(90deg, rgba(20,25,24,.55), rgba(20,25,24,.12)),
+          linear-gradient(0deg, rgba(20,25,24,.65), transparent 60%),
+          url("https://images.unsplash.com/photo-1551601651-2a8555f1a136?auto=format&fit=crop&w=1000&q=80") 57% center / cover;
+      }
+      .hero-inner { padding: 60px 0 23px; }
+      h1 { font-size: clamp(43px, 12vw, 66px); }
+      .hero-copy p { max-width: 340px; font-size: 14px; }
+      .hero-bottom { padding-top: 40px; font-size: 11px; }
+      .section { padding: 62px 0; }
+      .section-heading { align-items: flex-start; flex-direction: column; gap: 12px; }
+      .directions { grid-template-columns: 1fr; }
+      .direction { min-height: 190px; }
+      .about { grid-template-columns: 1fr; }
+      .about-image { min-height: 260px; }
+      .specialists { grid-template-columns: 1fr; }
+      .doctor { display: grid; grid-template-columns: .8fr 1fr; }
+      .doctor-photo { height: 190px; }
+      .doctor-info { align-self: center; }
+      .cta { grid-template-columns: 1fr; gap: 10px; }
+      .cta-form { flex-direction: column; }
+      .cta-form .button { width: 100%; }
+      .footer-inner { align-items: flex-start; flex-direction: column; }
+    }
+    @media (max-width: 390px) {
+      .header-actions .button { display: none; }
+      .hero-actions { align-items: stretch; flex-direction: column; max-width: 250px; }
+      .hero-bottom { align-items: flex-start; flex-direction: column; }
+      .about-points { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        transition-duration: .01ms !important;
+      }
+      .reveal { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="#" aria-label="Роял Медик — главная">
+        <svg viewBox="0 0 48 48" role="img" aria-label="Медицинский крест со змеёй">
+          <circle cx="24" cy="24" r="22" fill="#edf2ee"/>
+          <g class="cross" fill="#426a5d">
+            <rect x="21" y="8" width="6" height="32" rx="2"/>
+            <rect x="8" y="21" width="32" height="6" rx="2"/>
+          </g>
+          <path class="snake" d="M17 13c10 0 6 8 14 9s5 9-3 8-10 5-2 7" fill="none" stroke="#222827" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="17" cy="13" r="2" fill="#222827"/>
+        </svg>
+        <span class="brand-text"><span>Роял Медик</span><span>КЛИНИКА</span></span>
+      </a>
+
+      <nav class="nav" aria-label="Основная навигация">
+        <a href="#directions">Услуги клиники</a>
+        <a href="#about">Клиника</a>
+        <a href="#specialists">Врачи</a>
+        <a href="#contacts">Контакты</a>
+        <a href="#contacts">О клинике</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="phone" href="tel:+74951234567">+7 (495) 123-45-67</a>
+        <a class="button" href="#contacts">Записаться</a>
+        <button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow">Клиника превентивной медицины</div>
+          <h1 id="hero-title">Здоровье<br>в центре<br>внимания</h1>
+          <p>Индивидуальный подход, внимательная диагностика и понятный маршрут заботы о здоровье.</p>
+          <div class="hero-actions">
+            <a class="button light" href="#contacts">Записаться на приём</a>
+            <a class="button" href="#directions">Наши направления</a>
+          </div>
+        </div>
+        <div class="hero-bottom">
+          <span>Помогаем заботиться о здоровье последовательно и осознанно</span>
+          <a class="scroll-link" href="#directions">Услуги и цены</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="directions">
+      <div class="section-heading reveal">
+        <div>
+          <div class="kicker">Направления</div>
+          <h2>Забота, которая начинается с диалога</h2>
+        </div>
+        <p>Подберите направление и узнайте больше о консультациях и диагностике.</p>
+      </div>
+      <div class="directions">
+        <a class="direction reveal" href="#contacts">
+          <div class="direction-top"><span class="direction-icon">＋</span><span class="arrow">↗</span></div>
+          <div><h3>Терапия</h3><p>Первичная консультация, оценка состояния и дальнейшие рекомендации врача.</p></div>
+        </a>
+        <a class="direction reveal" href="#contacts">
+          <div class="direction-top"><span class="direction-icon">⌁</span><span class="arrow">↗</span></div>
+          <div><h3>Кардиология</h3><p>Консультации по вопросам здоровья сердца и сосудов.</p></div>
+        </a>
+        <a class="direction reveal" href="#contacts">
+          <div class="direction-top"><span class="direction-icon">◉</span><span class="arrow">↗</span></div>
+          <div><h3>Диагностика</h3><p>Обследования по назначению врача и с учётом показаний.</p></div>
+        </a>
+      </div>
+    </section>
+
+    <section class="section container" id="about">
+      <div class="about reveal">
+        <div class="about-image" role="img" aria-label="Врач проводит консультацию"></div>
+        <div class="about-copy">
+          <div class="kicker">О клинике</div>
+          <h2>Внимание к человеку — на каждом этапе</h2>
+          <p>Мы стремимся сделать путь пациента понятным: от записи и первой встречи до обсуждения дальнейших шагов с врачом.</p>
+          <div class="about-points">
+            <div class="point"><strong>Диалог</strong><span>Объясняем назначения и план обследования.</span></div>
+            <div class="point"><strong>Комфорт</strong><span>Помогаем сориентироваться в услугах клиники.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section container" id="specialists">
+      <div class="section-heading reveal">
+        <div><div class="kicker">Команда</div><h2>Наши специалисты</h2></div>
+        <p>Познакомьтесь с врачами и выберите удобное время для консультации.</p>
+      </div>
+      <div class="specialists">
+        <article class="doctor reveal">
+          <div class="doctor-photo" style="background-image:url('https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=800&q=80')"></div>
+          <div class="doctor-info"><h3>Анна Смирнова</h3><p>Врач-терапевт</p><a href="#contacts">Записаться ↗</a></div>
+        </article>
+        <article class="doctor reveal">
+          <div class="doctor-photo" style="background-image:url('https://images.unsplash.com/photo-1612349317150-e413f6a5b16d?auto=format&fit=crop&w=800&q=80')"></div>
+          <div class="doctor-info"><h3>Михаил Орлов</h3><p>Врач-кардиолог</p><a href="#contacts">Записаться ↗</a></div>
+        </article>
+        <article class="doctor reveal">
+          <div class="doctor-photo" style="background-image:url('https://images.unsplash.com/photo-1594824476967-48c8b964273f?auto=format&fit=crop&w=800&q=80')"></div>
+          <div class="doctor-info"><h3>Елена Волкова</h3><p>Врач-диагност</p><a href="#contacts">Записаться ↗</a></div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section container" id="contacts">
+      <div class="cta reveal">
+        <div>
+          <div class="kicker" style="color:#b7d1c5">Запись на консультацию</div>
+          <h2>Подберём удобное время</h2>
+          <p>Оставьте телефон, и администратор свяжется с вами. Не отправляйте через форму медицинские сведения.</p>
+        </div>
+        <form class="cta-form" id="contact-form">
+          <input type="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" aria-label="Номер телефона" required>
+          <button class="button light" type="submit">Заказать звонок</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <a class="brand" href="#">
+        <span class="brand-text"><span>Роял Медик</span><span>КЛИНИКА</span></span>
+      </a>
+      <div class="footer-links"><a href="#directions">Услуги</a><a href="#specialists">Врачи</a><a href="#contacts">Контакты</a></div>
+      <span>Информация на сайте не заменяет консультацию врача.</span>
+    </div>
+  </footer>
+
+  <script type="application/json" id="logo-animation">
+  {
+    "name": "royal-medik-logo-intro",
+    "event": "page-load",
+    "respectReducedMotion": true,
+    "animations": [
+      {"selector": ".cross", "effect": "fade-scale-rotate", "duration": 750, "delay": 0},
+      {"selector": ".snake", "effect": "fade-rise", "duration": 1000, "delay": 220}
+    ]
+  }
+  </script>
+
+  <script>
+    const menuButton = document.querySelector(".menu-toggle");
+    const nav = document.querySelector(".nav");
+
+    menuButton.addEventListener("click", () => {
+      const isOpen = nav.classList.toggle("open");
+      menuButton.setAttribute("aria-expanded", String(isOpen));
+      menuButton.textContent = isOpen ? "×" : "☰";
+    });
+
+    nav.querySelectorAll("a").forEach(link => {
+      link.addEventListener("click", () => {
+        nav.classList.remove("open");
+        menuButton.setAttribute("aria-expanded", "false");
+        menuButton.textContent = "☰";
+      });
+    });
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll(".reveal").forEach(element => observer.observe(element));
+
+    document.querySelector("#contact-form").addEventListener("submit", event => {
+      event.preventDefault();
+      alert("Это демонстрационная форма. Подключите её к системе записи клиники перед публикацией.");
+    });
+  </script>
+</body>
+</html>
